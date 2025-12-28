@@ -1,0 +1,10 @@
+server:
+  port: "3000"
+  mode: "debug"
+
+logger:
+  environment: "development"
+  loglevel: "debug"
+
+jwt:
+  secret: "super-secret-key-change-in-production"

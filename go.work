@@ -1,0 +1,10 @@
+go 1.24.3
+
+use (
+	./pkg
+	./services/api-gateway
+	./services/metadata-service
+	./services/transcoder-service
+	./services/upload-service
+	./services/user-service
+)

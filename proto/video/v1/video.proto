@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+package tubescale.video.v1;
+
+option go_package = "github.com/tubescale/proto/gen/video/v1;videov1";
+
+import "common/v1/common.proto";
+
+// VideoStatus represents the processing state of a video
+enum VideoStatus {
+  VIDEO_STATUS_UNSPECIFIED = 0;
+  VIDEO_STATUS_PENDING = 1;
+  VIDEO_STATUS_PROCESSING = 2;
+  VIDEO_STATUS_READY = 3;
+  VIDEO_STATUS_FAILED = 4;
+}
+
+// Video represents a video entity
+message Video {
+  uint64 id = 1;
+  string title = 2;
+  string description = 3;
+  uint64 user_id = 4;
+  VideoStatus status = 5;
+  string source_url = 6;
+  string hls_url = 7;
+  string thumbnail_url = 8;
+  int64 duration_seconds = 9;
+  int64 views = 10;
+  tubescale.common.v1.Timestamp created_at = 11;
+  tubescale.common.v1.Timestamp updated_at = 12;
+}
+
+// CreateVideoRequest creates a new video metadata entry
+message CreateVideoRequest {
+  string title = 1;
+  string description = 2;
+  uint64 user_id = 3;
+}
+
+message CreateVideoResponse {
+  Video video = 1;
+}
+
+// GetVideoRequest retrieves a video by ID
+message GetVideoRequest {
+  uint64 id = 1;
+}
+
+message GetVideoResponse {
+  Video video = 1;
+}
+
+// ListVideosRequest retrieves a paginated list of videos
+message ListVideosRequest {
+  tubescale.common.v1.PaginationRequest pagination = 1;
+  uint64 user_id = 2; // optional filter
+  VideoStatus status = 3; // optional filter
+}
+
+message ListVideosResponse {
+  repeated Video videos = 1;
+  tubescale.common.v1.PaginationResponse pagination = 2;
+}
+
+// UpdateVideoRequest updates video metadata
+message UpdateVideoRequest {
+  uint64 id = 1;
+  optional string title = 2;
+  optional string description = 3;
+  optional VideoStatus status = 4;
+  optional string hls_url = 5;
+}
+
+message UpdateVideoResponse {
+  Video video = 1;
+}
+
+// DeleteVideoRequest deletes a video
+message DeleteVideoRequest {
+  uint64 id = 1;
+}
+
+message DeleteVideoResponse {
+  bool success = 1;
+}
+
+// VideoService provides CRUD operations for videos
+service VideoService {
+  rpc CreateVideo(CreateVideoRequest) returns (CreateVideoResponse);
+  rpc GetVideo(GetVideoRequest) returns (GetVideoResponse);
+  rpc ListVideos(ListVideosRequest) returns (ListVideosResponse);
+  rpc UpdateVideo(UpdateVideoRequest) returns (UpdateVideoResponse);
+  rpc DeleteVideo(DeleteVideoRequest) returns (DeleteVideoResponse);
+}

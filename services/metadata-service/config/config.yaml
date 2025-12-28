@@ -1,0 +1,10 @@
+server:
+  port: "3001"
+  mode: "debug"
+
+logger:
+  environment: "development"
+  loglevel: "debug"
+
+database:
+  dsn: "host=localhost user=user password=password dbname=tubescale port=5433 sslmode=disable TimeZone=UTC"

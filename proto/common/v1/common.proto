@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package tubescale.common.v1;
+
+option go_package = "github.com/tubescale/proto/gen/common/v1;commonv1";
+
+// Timestamp in Unix milliseconds
+message Timestamp {
+  int64 unix_ms = 1;
+}
+
+// Pagination request parameters
+message PaginationRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+// Pagination response metadata
+message PaginationResponse {
+  int32 current_page = 1;
+  int32 page_size = 2;
+  int32 total_pages = 3;
+  int64 total_items = 4;
+}
+
+// Standard error response
+message Error {
+  string code = 1;
+  string message = 2;
+  string details = 3;
+  string correlation_id = 4;
+  map<string, string> metadata = 5;
+}

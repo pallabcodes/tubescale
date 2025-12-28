@@ -1,0 +1,17 @@
+logger:
+  environment: "development"
+  loglevel: "debug"
+
+kafka:
+  brokers:
+    - "localhost:19092"
+  consume_topic: "video.uploaded"
+  produce_topic: "video.transcoded"
+  group_id: "transcoder-workers"
+
+minio:
+  endpoint: "localhost:9002"
+  accesskey: "minioadmin"
+  secretkey: "minioadmin"
+  bucket: "videos"
+  usessl: false

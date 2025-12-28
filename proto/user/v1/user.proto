@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package tubescale.user.v1;
+
+option go_package = "github.com/tubescale/proto/gen/user/v1;userv1";
+
+import "common/v1/common.proto";
+
+// User represents a user entity
+message User {
+  uint64 id = 1;
+  string email = 2;
+  string name = 3;
+  string avatar_url = 4;
+  tubescale.common.v1.Timestamp created_at = 5;
+  tubescale.common.v1.Timestamp updated_at = 6;
+}
+
+// RegisterRequest creates a new user account
+message RegisterRequest {
+  string email = 1;
+  string password = 2;
+  string name = 3;
+}
+
+message RegisterResponse {
+  User user = 1;
+}
+
+// LoginRequest authenticates a user
+message LoginRequest {
+  string email = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_in = 3;
+  User user = 4;
+}
+
+// RefreshTokenRequest refreshes an access token
+message RefreshTokenRequest {
+  string refresh_token = 1;
+}
+
+message RefreshTokenResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_in = 3;
+}
+
+// GetUserRequest retrieves a user by ID
+message GetUserRequest {
+  uint64 id = 1;
+}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+// ValidateTokenRequest validates an access token
+message ValidateTokenRequest {
+  string token = 1;
+}
+
+message ValidateTokenResponse {
+  bool valid = 1;
+  uint64 user_id = 2;
+  string email = 3;
+}
+
+// UserService provides user authentication and management
+service UserService {
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc RefreshToken(RefreshTokenRequest) returns (RefreshTokenResponse);
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  rpc ValidateToken(ValidateTokenRequest) returns (ValidateTokenResponse);
+}

@@ -1,0 +1,16 @@
+server:
+  port: "3003"
+  mode: "debug"
+
+logger:
+  environment: "development"
+  loglevel: "debug"
+
+jwt:
+  secret: "super-secret-key-change-in-production"
+  expiry_hours: 24
+
+database:
+  dsn: "host=localhost user=user password=password dbname=tubescale_users port=5433 sslmode=disable"
+  max_open_conns: 25
+  max_idle_conns: 5

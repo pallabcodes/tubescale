@@ -1,0 +1,19 @@
+server:
+  port: "3002"
+  mode: "debug"
+
+logger:
+  environment: "development"
+  loglevel: "debug"
+
+minio:
+  endpoint: "localhost:9002"
+  accesskey: "minioadmin"
+  secretkey: "minioadmin"
+  bucket: "videos"
+  usessl: false
+
+kafka:
+  brokers:
+    - "localhost:19092"
+  topic: "video.uploaded"
